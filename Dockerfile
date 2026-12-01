@@ -1,4 +1,3 @@
-cat > Dockerfile <<'EOF'
 # Stage 1: Build frontend
 FROM node:20-alpine AS frontend
 
@@ -9,7 +8,6 @@ RUN npm ci
 
 COPY . .
 RUN npm run build
-
 
 # Stage 2: PHP + Apache
 FROM php:8.1-apache
@@ -42,4 +40,3 @@ RUN sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 10000
-EOF

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ERD INKLUSIA — inklusia_db</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#1b2a33}h1{color:#0b5c63}.mermaid{background:#fff}</style>
+</head>
+<body>
+<h1>ERD — inklusia_db</h1>
+<p>Diagram relasi seluruh entitas INKLUSIA. Sumber: <code>docs/ERD.md</code>. Membutuhkan koneksi internet untuk memuat Mermaid.</p>
+<pre class="mermaid">
+erDiagram
+    roles ||--o{ users : memiliki
+    users ||--o| parent_profiles : profil
+    users ||--o| teacher_profiles : profil
+    users ||--o| accessibility_preferences : preferensi
+    schools ||--o{ teacher_profiles : mengajar_di
+    users ||--o{ student_profiles : orang_tua
+    users |o--o| student_profiles : akun_siswa
+    schools |o--o{ student_profiles : bersekolah
+    learning_formats |o--o{ student_profiles : format_favorit
+    student_profiles ||--o{ student_learning_needs : punya
+    learning_needs ||--o{ student_learning_needs : dipilih
+    student_profiles ||--o{ student_teacher_assignments : didampingi
+    users ||--o{ student_teacher_assignments : guru
+    schools ||--o{ school_facilities : punya
+    facilities ||--o{ school_facilities : dipakai
+    schools ||--o{ school_services : punya
+    support_services ||--o{ school_services : dipakai
+    schools ||--o{ school_verifications : diverifikasi
+    users |o--o{ school_verifications : admin
+    learning_categories |o--o{ learning_materials : mengelompokkan
+    users |o--o{ learning_materials : membuat
+    learning_materials ||--o{ material_learning_needs : dikelompokkan
+    learning_needs ||--o{ material_learning_needs : kelompok
+    learning_materials ||--o{ material_formats : format
+    learning_formats ||--o{ material_formats : jenis
+    learning_materials ||--o{ student_enrollments : dibagikan
+    student_profiles ||--o{ student_enrollments : menerima
+    learning_materials ||--o{ material_access_logs : diakses
+    student_profiles ||--o{ material_access_logs : mengakses
+    users ||--o{ learning_activities : membuat
+    learning_materials |o--o{ learning_activities : terkait
+    learning_activities ||--o{ activity_assignments : dikirim
+    student_profiles ||--o{ activity_assignments : menerima
+    learning_activities ||--o{ learning_submissions : dijawab
+    student_profiles ||--o{ learning_submissions : mengirim
+    student_profiles ||--o{ learning_progress : dicatat
+    users |o--o{ learning_progress : mencatat
+    users ||--o{ consultations : peserta
+    student_profiles ||--o{ consultations : tentang
+    consultations ||--o{ consultation_messages : berisi
+    users ||--o{ consultation_messages : mengirim
+    users ||--o{ notifications : menerima
+    users |o--o{ activity_logs : melakukan
+    users |o--o{ site_contents : mengubah
+</pre>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+</script>
+</body>
+</html>

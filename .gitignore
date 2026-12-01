@@ -23,3 +23,5 @@ yarn-error.log
 /.zed
 # Local database dumps
 docs/database/*.sql
+"/certs/" 
+/certs/
